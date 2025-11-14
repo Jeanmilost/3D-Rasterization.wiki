@@ -50,7 +50,7 @@ The result of a space transformation is a triangle, which the vertices are locat
 
 # Demo project
 
-There is a [small demo](https://github.com/Jeanmilost/3D-Rasterization/tree/master/SpaceTransform) project which shows a 3D starfield. Each star is transformed by a space transformation and drawn on a GDI canvas.
+There is a small [demo project](https://github.com/Jeanmilost/3D-Rasterization/tree/master/SpaceTransform) which shows a 3D starfield. Each star is transformed by a space transformation and drawn on a GDI canvas.
 
 <img width="982" height="741" alt="SpaceTransform" src="https://github.com/user-attachments/assets/98bc5034-291a-424a-aae0-350b01fd62f2" />
 
