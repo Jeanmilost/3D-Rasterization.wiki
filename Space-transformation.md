@@ -1,20 +1,37 @@
-In a 3D rendering, the space transformation is a process which converts the vertice of a polygon in a 3D scene onto a 2D canvas.
+In a 3D rendering, the space transformation is a process which converts the vertices of a polygon in a 3D scene onto a triangle in a 2D canvas.
 
 ![Space Transform](https://github.com/user-attachments/assets/636c7a9e-3bcc-4ea1-8a37-49e0f15d88f5)
 
 The main steps of a space transformation are:
-- Clip space: Transform the polygon vertice by the model, view and projection matrices
+- Clip space: Transform the polygon vertices by the model, view and projection matrices
 - Normalized Device Coordinates: Transform the resulting vertices from 3D coordinates to 2D coordinates
 - Screen space: Transform the resulting 2D coordinates ([-1, 1]) to screen space ([0, width/height])
 
+The result of the process is a triangle where each vertices are located onto a canvas.
+
 # Clip space
-The first step to transform the vertice is to put them in the clip space, which is a 4D homogeneous coordinates space. In a such space, each vertex is treated as a 4D vector with w = 1.
+The first transformation to apply is to put the vertices in the clip space, which is a 4D homogeneous coordinates space. In a such space, each vertex is treated as a 4D vector with w = 1.
 
 To achieve that, each polygon vertex is transformed by the combinated model, view and projection matrices, as shown below:
-Vector3 transformedVertex = model.Multiply(view).Multiply(projection).Transform(vertex)
+`Vector3 transformedVertex = model.Multiply(view).Multiply(projection).Transform(vertex)`
 
 The resulting vertex is thus put in the clip space.
 
 # Normalized Device Coordinates
+
+Once in the clip space, the vertex is transformed from a 3D to a 2D coordinate by dividing the vertex x and y coordinates by the z coordinate.
+
+![Normalized Device Coordinates](https://github.com/user-attachments/assets/9cc2b466-93df-4d8d-9620-66cb00e9fafc)
+
+```
+    // perspective divide, convert from clip space to NDC (Normalized Device Coordinates)
+    ndc.m_X = transformed.m_X / transformed.m_Z;
+    ndc.m_Y = transformed.m_Y / transformed.m_Z;
+    ndc.m_Z = transformed.m_Z;
+```
+
+**NOTE** Although the resulting vertex applies to a triangle, and is thus a 2D coordinate, the z coordinate is kept to be applied later on the Z-Buffer.
+
+# Screen space
 
 Work in progress...
