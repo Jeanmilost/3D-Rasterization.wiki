@@ -48,4 +48,10 @@ screen.m_Z = ndc.m_Z;                                   // keep depth for z-buff
 
 The result of a space transformation is a triangle, which the vertices are located onto the canevas. The z coordinate was kept, however, in order to process the Z-Buffer test later.
 
+# Demo project
+
+There is a [small demo](https://github.com/Jeanmilost/3D-Rasterization/tree/master/SpaceTransform) project which shows a 3D starfield. Each star is transformed by a space transformation and drawn on a GDI canvas.
+
+<img width="982" height="741" alt="SpaceTransform" src="https://github.com/user-attachments/assets/98bc5034-291a-424a-aae0-350b01fd62f2" />
+
 [Return to Home](https://github.com/Jeanmilost/3D-Rasterization/wiki)
