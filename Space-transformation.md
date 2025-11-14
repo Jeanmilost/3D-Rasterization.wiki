@@ -24,14 +24,26 @@ Once in the clip space, the vertex is transformed from a 3D to a 2D coordinate b
 ![Normalized Device Coordinates](https://github.com/user-attachments/assets/9cc2b466-93df-4d8d-9620-66cb00e9fafc)
 
 ```
-    // perspective divide, convert from clip space to NDC (Normalized Device Coordinates)
-    ndc.m_X = transformed.m_X / transformed.m_Z;
-    ndc.m_Y = transformed.m_Y / transformed.m_Z;
-    ndc.m_Z = transformed.m_Z;
+// perspective divide, convert from clip space to NDC (Normalized Device Coordinates)
+ndc.m_X = transformed.m_X / transformed.m_Z;
+ndc.m_Y = transformed.m_Y / transformed.m_Z;
+ndc.m_Z = transformed.m_Z;
 ```
 
 **NOTE** Although the resulting vertex applies to a triangle, and is thus a 2D coordinate, the z coordinate is kept to be applied later on the Z-Buffer.
 
 # Screen space
 
-Work in progress...
+Now the vertex was transformed to a 2D coordinate, but the point is in an orthogonal (i.e. [-1, 1]) coordinate system. However the screen space coordinate system is a Canvas, where the center is the left and top corner (i.e. [0, width/height]). So the last step of the space transformation is to convert the vertex from the NDC system to the screen space system. This is achieved by the code below.
+
+```
+// convert from NDC [-1, 1] to screen space [0, width/height]
+Math::Vector3F screen;
+screen.m_X = (ndc.m_X + 1.0f) * 0.5f * (float)m_Width;
+screen.m_Y = (1.0f - ndc.m_Y) * 0.5f * (float)m_Height; // flip Y
+screen.m_Z = ndc.m_Z;                                   // keep depth for z-buffer
+```
+
+# Output
+
+The result of a space transformation is a triangle, which the vertices are located onto the canevas. The z coordinate was kept, however, in order to process the Z-Buffer test later.
