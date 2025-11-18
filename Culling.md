@@ -11,6 +11,6 @@ The back-face culling allows to removes the polygons (faces) that are not visibl
 
 If the polygon passed the back-face culling, it is tested to determine if it is contained inside the camera view.
 
-Work in progress...
+As the polygon was already transformed to the screen coordinates, the resulting triangle bounding box may be calculated. If this bounding box is contained  on the frame canvas, the polygon is visible. Otherwise it is discarded.
 
 [Return to Home](https://github.com/Jeanmilost/3D-Rasterization/wiki)
