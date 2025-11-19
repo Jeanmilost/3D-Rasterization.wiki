@@ -1,4 +1,4 @@
-In a rendering context, the barycentric coordinates are used to determine if a point is inside or outside a triangle, and to get the weights between the point and each vertex of the triangle. These weights are used later to several 
+# Description
 
 Barycentric coordinates are a way to express any point inside or outside a triangle as a weighted combination of the triangle three vertices. For a triangle with vertices A, B, and C, any point P can be expressed as:
 
@@ -9,9 +9,36 @@ Where:
 - `W0,  W1,  W2` are the barycentric coordinates (weights)
 - `W0 + W1 + W2 = 1` (the weights always sum to 1)
 
-The resulting weights are also useful for several future operations like texturing.
+The resulting weights will also be useful for several future operations like texturing.
 
-The code below shows how the barycentric coordinates are calculated during the rendering:
+# Usage for the rendering
+
+During the rendering, each pixels of the portion where the triangle is located on the canvas need to be iterated. To determine the portion, the triangle bounding box calculated in the previous step.
+
+```
+// calculate bounding box
+const Geometry::Rect bbox = triangle.GetBoundingRect();
+
+// clamp to screen bounds
+const std::size_t x0 = (std::size_t)std::max(0.0f,              std::floorf(bbox.m_Min.m_X));
+const std::size_t x1 = (std::size_t)std::min((float)(m_Width),  std::floorf(bbox.m_Max.m_X));
+const std::size_t y0 = (std::size_t)std::max(0.0f,              std::floorf(bbox.m_Min.m_Y));
+const std::size_t y1 = (std::size_t)std::min((float)(m_Height), std::floorf(bbox.m_Max.m_Y));
+
+// rasterize triangle
+for (std::size_t y = y0; y <= y1; ++y)
+    for (std::size_t x = x0; x <= x1; ++x)
+    {
+        const Math::Vector2F         pixelSample(x + 0.5f, y + 0.5f);
+        Geometry::Triangle::IWeights weights;
+
+        if (triangle.BarycentricInside(pixelSample, weights))
+        {
+            ...
+        }
+```
+
+For each iterated pixel, the barycentric coordinates are calculated:
 
 ```
 float CalculateSignedArea(const Math::Vector2F& v1,
@@ -41,7 +68,9 @@ bool BarycentricInside(const Math::Vector2F& point, IWeights& weights) const
 
 ```
 
-The `BarycentricInside()` function will return `true` if the point is located inside the triangle. Also, the weights coordinates are provided, in order to use them later.
+The `BarycentricInside()` function will return `true` if the point is located inside the triangle. If it is located outside, it will be discarded.
+
+# demo
 
 There is an available [demo](https://github.com/Jeanmilost/3D-Rasterization/tree/master/BarycentricCoords) which shows explicitly how the barycentric coordinates are calculated inside a triangle.
 
