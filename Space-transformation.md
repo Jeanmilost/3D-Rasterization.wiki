@@ -30,7 +30,7 @@ ndc.m_Y = transformed.m_Y / transformed.m_Z;
 ndc.m_Z = transformed.m_Z;
 ```
 
-**NOTE** Although the resulting vertex applies to a triangle, and is thus a 2D coordinate, the z coordinate is kept to be applied later on the Z-Buffer.
+**NOTE** Although the resulting vertex applies to a triangle, and is thus a 2D coordinate, the z coordinate is kept to be applied later on the [Z-Buffer](https://github.com/Jeanmilost/3D-Rasterization/wiki/Z%E2%80%90Buffer).
 
 # Screen space
 
