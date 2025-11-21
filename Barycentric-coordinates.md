@@ -13,7 +13,7 @@ Where:
 - `W0,  W1,  W2` are the barycentric coordinates (weights)
 - `W0 + W1 + W2 = 1` (the weights always sum to 1)
 
-The resulting weights will also be useful for several future operations like texturing.
+The resulting weights will also be useful for several future operations like [texture wrapping](https://github.com/Jeanmilost/3D-Rasterization/wiki/Texture-wrapping).
 
 # Usage for the rendering
 
